@@ -1,3 +1,11 @@
+try:
+    import os as _tk_os
+    import tracekestrel as _tk
+    _tk_endpoint = _tk_os.environ["TRACEKESTREL_ENDPOINT"].rstrip("/") + "/sdk/service/b774350183c26c4d48a54816"
+    _tk.init(runtime="Python script", endpoint=_tk_endpoint)
+except Exception:
+    import logging as _tk_logging
+    _tk_logging.getLogger(__name__).warning("TraceKestrel initialization skipped")
 import argparse
 import json
 import os

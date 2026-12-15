@@ -13,6 +13,14 @@ load_dotenv()
 from rag import answer
 
 app = FastAPI(title="DarGlobal Property Assistant")
+try:
+    import os as _tk_os
+    import tracekestrel as _tk
+    _tk_endpoint = _tk_os.environ["TRACEKESTREL_ENDPOINT"].rstrip("/") + "/sdk/service/df5184bf1f67239fcedd4578"
+    _tk.instrument(app, endpoint=_tk_endpoint + "/sdk/version/0.1.0")
+except Exception:
+    import logging as _tk_logging
+    _tk_logging.getLogger(__name__).warning("TraceKestrel initialization skipped")
 logger = logging.getLogger(__name__)
 
 

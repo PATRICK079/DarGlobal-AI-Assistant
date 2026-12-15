@@ -4,3 +4,4 @@ psycopg[binary]>=3.2,<4
 httpx>=0.28,<1
 fastembed>=0.7,<1
 python-dotenv>=1,<2
+tracekestrel==0.1.0
